@@ -3,7 +3,7 @@ m1 = 1.98892e30;  //massa do Sol no SI
 m2 = 5.9742e24;   //massa da Terra no SI
 m3 = 4.86900e24;  //massa de Vênus no SI
 t = 0;
-h = 1;
+h = 1e-18;
 //h = 3600; //Deve funcionar
 //h = 60;  //Testar
 //h = 10000; //SimuFísica
@@ -13,11 +13,15 @@ v_z1 = 0;
 v_x2 = 0; //30,2
 v_y2 = 0;
 v_z2 = 0;
-v_x3 = 3.02e-7;
-v_y3 = 3.02e-7;
+v_x3 = 0;
+v_y3 = 0;
 v_z3 = 0;
 
-function gravitationBodys(x1, y1, z1, x2, y2, z2, x3, y3, z3) {
+var x1 = 0, y1 = 0, z1 = 0,
+    x2 = 150e9, y2 = 0, z2 = 0,
+    x3 = -150e9, y3 = 0, z3 = 0;
+
+function gravitationBodys() {
 
     //k1
     k1_x1 = v_x1;
@@ -30,11 +34,13 @@ function gravitationBodys(x1, y1, z1, x2, y2, z2, x3, y3, z3) {
     k1_y3 = v_y3;
     k1_z3 = v_z3;
 
-    k1_vx1 = - (G * m2 * (x2 - x1)) / (Math.pow(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2), 1.5))
+    //console.log( Math.pow(Math.pow(y2 - y1, 2) + Math.pow(z2 - z1, 2), 1.5) )
+
+    k1_vx1 = - (G * m2 * (x2 - x1)) / (Math.pow(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2) + Math.pow(z2 - z1, 2), 1.5))
              - (G * m3 * (x3 - x1)) / (Math.pow(Math.pow(x3 - x1, 2) + Math.pow(y3 - y1, 2), 1.5));
     k1_vy1 = - (G * m2 * (y2 - y1)) / (Math.pow(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2), 1.5))
              - (G * m3 * (y3 - y1)) / (Math.pow(Math.pow(x3 - x1, 2) + Math.pow(y3 - y1, 2), 1.5));
-    k1_vz1 = - (G * m2 * (z2 - z1)) / (Math.pow(Math.pow(y2 - y1, 2) + Math.pow(z2 - z1, 2), 1.5))
+    k1_vz1 = - (G * m2 * (z2 - z1)) / (Math.pow(Math.pow(y2 - y1, 2) + Math.pow(z2 - z1, 2), 1.5))   //erro
              - (G * m3 * (z3 - z1)) / (Math.pow(Math.pow(y3 - y1, 2) + Math.pow(z3 - z1, 2), 1.5));
     k1_vx2 = - (G * m1 * (x2 - x1)) / (Math.pow(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2), 1.5))
              - (G * m3 * (x3 - x2)) / (Math.pow(Math.pow(x3 - x2, 2) + Math.pow(y3 - y2, 2), 1.5));
@@ -49,6 +55,7 @@ function gravitationBodys(x1, y1, z1, x2, y2, z2, x3, y3, z3) {
     k1_vz3 = - (G * m1 * (z3 - z1)) / (Math.pow(Math.pow(y3 - y1, 2) + Math.pow(z3 - z1, 2), 1.5))
              - (G * m2 * (z3 - z2)) / (Math.pow(Math.pow(y3 - y2, 2) + Math.pow(z3 - z2, 2), 1.5));
 
+    //console.log(k1_vz1)
     //k2
     k2_x1 = v_x1 + (0.5 * h * k1_vx1);
     k2_y1 = v_y1 + (0.5 * h * k1_vy1);
@@ -59,6 +66,8 @@ function gravitationBodys(x1, y1, z1, x2, y2, z2, x3, y3, z3) {
     k2_x3 = v_x3 + (0.5 * h * k1_vx3);
     k2_y3 = v_y3 + (0.5 * h * k1_vy3);
     k2_z3 = v_z3 + (0.5 * h * k1_vz3);
+
+    //console.log(k1_vz1)
 
     k2_vx1 = - (G * m2 * ((x2 + 0.5 * h * k1_x2) - (x1 + 0.5 * h * k1_x1))) / (Math.pow(Math.pow((x2 + 0.5 * h * k1_x2) - (x1 + 0.5 * h * k1_x1), 2) + Math.pow((y2 + 0.5 * h * k1_y2) - (y1 + 0.5 * h * k1_y1), 2), 1.5))
              - (G * m3 * ((x3 + 0.5 * h * k1_x3) - (x1 + 0.5 * h * k1_x1))) / (Math.pow(Math.pow((x3 + 0.5 * h * k1_x3) - (x1 + 0.5 * h * k1_x1), 2) + Math.pow((y3 + 0.5 * h * k1_y3) - (y1 + 0.5 * h * k1_y1), 2), 1.5));
@@ -142,6 +151,8 @@ function gravitationBodys(x1, y1, z1, x2, y2, z2, x3, y3, z3) {
 
     //incremento
 
+    //console.log(k2_z1)
+
     x1 = x1 + (h / 6) * (k1_x1 + (2 * k2_x1) + (2 * k3_x1) + k4_x1);
     y1 = y1 + (h / 6) * (k1_y1 + (2 * k2_y1) + (2 * k3_y1) + k4_y1);
     z1 = z1 + (h / 6) * (k1_z1 + (2 * k2_z1) + (2 * k3_z1) + k4_z1);
@@ -154,5 +165,5 @@ function gravitationBodys(x1, y1, z1, x2, y2, z2, x3, y3, z3) {
 
     t = t + h;
 
-    return x1, y1, z1, x2, y2, z2, x3, y3, z3;
+    //console.log(t)
 }

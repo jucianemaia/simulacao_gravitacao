@@ -30,6 +30,8 @@ body3.position.z = 0;
 
 let newPosition = [];
 
+const fator = 50e9
+
 renderer.setAnimationLoop(() => {
     console: 'loop';
     /*
@@ -41,15 +43,19 @@ renderer.setAnimationLoop(() => {
         0.0005, 0.0005, 0.0005,
         0.0005, 0.0005, 0.0005);
 
-    body1.position.x += newPosition[0];
-    body1.position.y += newPosition[1];
-    body1.position.z += newPosition[2];
-    body2.position.x += newPosition[3];
-    body2.position.y += newPosition[4];
-    body2.position.z += newPosition[5];
-    body3.position.x += newPosition[6];
-    body3.position.y += newPosition[7];
-    body3.position.z += newPosition[8];
+    gravitationBodys()
+
+
+
+    body1.position.x = x1/fator
+    body1.position.y = y1/fator
+    body1.position.z = z1/fator
+    body2.position.x = x2/fator
+    body2.position.y = y2/fator
+    body2.position.z = z2/fator
+    body3.position.x = x3/fator
+    body3.position.y = y3/fator
+    body3.position.z = z3/fator
 
     renderer.render(scene, camera);
 });
