@@ -1,2 +1,3 @@
 # simulacao_gravitacao
- TCC de Juciane
+ TCC de Juciane Gonçalves Maia
+ Orientador: Marco Polo Moreno de Souza
