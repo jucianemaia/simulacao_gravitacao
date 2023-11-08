@@ -25,7 +25,7 @@ loader.load("./images/universe.png", function (texture){
 });
 
 const camera = new THREE.PerspectiveCamera(
-    50, options.width / options.height
+    50, options.width / options.height,
 );
 
-camera.position.z = 8;
+camera.position.z = 6;

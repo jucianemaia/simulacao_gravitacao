@@ -28,8 +28,6 @@ body3.position.x = 1;
 body3.position.y = 1;
 body3.position.z = 0;
 
-let newPosition = [];
-
 const fator = 50e9;
 
 renderer.setAnimationLoop(() => {
