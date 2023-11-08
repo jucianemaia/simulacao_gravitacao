@@ -46,4 +46,5 @@ renderer.setAnimationLoop(() => {
     body3.position.z = z3/fator;
 
     renderer.render(scene, camera);
+    controls.update()
 });

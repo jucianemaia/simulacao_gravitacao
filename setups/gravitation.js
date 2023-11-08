@@ -3,11 +3,11 @@ m1 = 1.98892e30;  //massa do Sol no SI
 m2 = 5.9742e24;   //massa da Terra no SI
 m3 = 4.86900e24;  //massa de Vênus no SI
 t = 0;
-h = 10;
+h = 10000;
 //h = 3600; //Deve funcionar
 //h = 60;  //Testar
 //h = 10000; //SimuFísica
-let v_x1 = 251e3, v_y1 = 251e3, v_z1 = 251e3, v_x2 = 107e6, v_y2 = 107e6, v_z2 = 107e6, v_x3 = 3502e3, v_y3 = 3502e3, v_z3 = 3502e3;
+let v_x1 = 0, v_y1 = 0, v_z1 = 0, v_x2 = 0, v_y2 = 30e3, v_z2 = 0, v_x3 = 0, v_y3 = -30e3, v_z3 = 0;
 let x1 = 0, y1 = 0, z1 = 0, x2 = 150e9, y2 = 0, z2 = 0, x3 = -150e9, y3 = 0, z3 = 0;
 let k1_x1, k1_y1, k1_z1, k1_x2, k1_y2, k1_z2, k1_x3, k1_y3, k1_z3;
 
@@ -147,6 +147,16 @@ function gravitationBodys() {
     x3 = x3 + (h / 6) * (k1_x3 + (2 * k2_x3) + (2 * k3_x3) + k4_x3);
     y3 = y3 + (h / 6) * (k1_y3 + (2 * k2_y3) + (2 * k3_y3) + k4_y3);
     z3 = z3 + (h / 6) * (k1_z3 + (2 * k2_z3) + (2 * k3_z3) + k4_z3);
+
+    v_x1 = v_x1 + (h / 6) * (k1_vx1 + (2 * k2_vx1) + (2 * k3_vx1) + k4_vx1);
+    v_y1 = v_y1 + (h / 6) * (k1_vy1 + (2 * k2_vy1) + (2 * k3_vy1) + k4_vy1);
+    v_z1 = v_z1 + (h / 6) * (k1_vz1 + (2 * k2_vz1) + (2 * k3_vz1) + k4_vz1);
+    v_x2 = v_x2 + (h / 6) * (k1_vx2 + (2 * k2_vx2) + (2 * k3_vx2) + k4_vx2);
+    v_y2 = v_y2 + (h / 6) * (k1_vy2 + (2 * k2_vy2) + (2 * k3_vy2) + k4_vy2);
+    v_z2 = v_z2 + (h / 6) * (k1_vz2 + (2 * k2_vz2) + (2 * k3_vz2) + k4_vz2);
+    v_x3 = v_x3 + (h / 6) * (k1_vx3 + (2 * k2_vx3) + (2 * k3_vx3) + k4_vx3);
+    v_y3 = v_y3 + (h / 6) * (k1_vy3 + (2 * k2_vy3) + (2 * k3_vy3) + k4_vy3);
+    v_z3 = v_z3 + (h / 6) * (k1_vz3 + (2 * k2_vz3) + (2 * k3_vz3) + k4_vz3);
 
     t = t + h;
 
