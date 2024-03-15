@@ -1,3 +1,14 @@
+/* var sliderM1 = document.getElementById("rangeM1");
+var outputM1 = document.getElementById("m1");
+outputM1.innerHTML = sliderM1.value;
+
+sliderM1.oninput = function() {
+  outputM1.innerHTML = this.value;
+} */
+
+
+
+
 const options = {
     targetSelector: '#scene',
     width: 1400, height: 700,

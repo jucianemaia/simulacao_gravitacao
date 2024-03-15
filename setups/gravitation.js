@@ -1,5 +1,5 @@
 G = 6.6743e-11;
-m1 = 1.98892e30;  //massa do Sol no SI
+//m1 = 1.98892e30;  //massa do Sol no SI
 m2 = 5.9742e24;   //massa da Terra no SI
 m3 = 4.86900e24;  //massa de Vênus no SI
 t = 0;
@@ -11,7 +11,12 @@ let v_x1 = 0, v_y1 = 0, v_z1 = 0, v_x2 = 0, v_y2 = 30e3, v_z2 = 0, v_x3 = 0, v_y
 let x1 = 0, y1 = 0, z1 = 0, x2 = 150e9, y2 = 0, z2 = 0, x3 = -150e9, y3 = 0, z3 = 0;
 let k1_x1, k1_y1, k1_z1, k1_x2, k1_y2, k1_z2, k1_x3, k1_y3, k1_z3;
 
+
 function gravitationBodys() {
+
+    m1 = Number(document.getElementById("m1").value);
+
+    document.getElementById("tempo").innerHTML = (t/(3600*24)).toFixed(2) + " dias";
 
     //k1
     k1_x1 = v_x1;
@@ -158,6 +163,5 @@ function gravitationBodys() {
     v_y3 = v_y3 + (h / 6) * (k1_vy3 + (2 * k2_vy3) + (2 * k3_vy3) + k4_vy3);
     v_z3 = v_z3 + (h / 6) * (k1_vz3 + (2 * k2_vz3) + (2 * k3_vz3) + k4_vz3);
 
-    t = t + h;
-
+    t = t + h; 
 }

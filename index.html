@@ -22,6 +22,27 @@
   <body>
     <div id="scene"></div>
 
+    <div style="position: absolute; top: 100px;">
+      <button id="start" onclick="pausar()">Start</button>
+      <button id="reset">Reset</button>
+    </div>
+
+    <br><br><br><br>
+
+    <div style="position: absolute;">
+      <input type="input" id="m1" value="1.98892e30">
+      <label for="speed" style="color: white">Massa 1</label>
+    </div>
+
+    <div id="tempo" style="color: white; position: absolute; bottom: 0; left: 0;"></div>
+
+    <br><br><br><br>
+
+    <!-- <div>
+      <input type="range" id="mass" min="1" max="100" value="10">
+      <label for="mass">Mass</label>
+    </div> -->
+
     <script src="https://cdn.jsdelivr.net/npm/three@0.126.1/build/three.min.js" integrity="sha256-RhW9lLg3YYVh/c3z+9Q8cUD5GFShsH1f7mR0lvCROpk=" crossorigin="anonymous"></script>
     <script src="setups/OrbitControls.110.js"></script>
     <script type="text/javascript" src="setups/setup.js"></script>

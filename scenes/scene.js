@@ -28,12 +28,28 @@ body3.position.x = 1;
 body3.position.y = 1;
 body3.position.z = 0;
 
+
+
+const materialLinha = new THREE.LineBasicMaterial({
+	color: 0xffffff
+});
+
+const pointsTrajetorias = [];
+
+
 const fator = 50e9;
+
+let pausou = true;
+
+function pausar(){
+    pausou = !pausou;
+}
 
 renderer.setAnimationLoop(() => {
     console: 'loop';
 
-    gravitationBodys()
+    if (!pausou)
+        gravitationBodys()
 
     body1.position.x = x1/fator;
     body1.position.y = y1/fator;
@@ -44,6 +60,12 @@ renderer.setAnimationLoop(() => {
     body3.position.x = x3/fator;
     body3.position.y = y3/fator;
     body3.position.z = z3/fator;
+
+    pointsTrajetorias.push( new THREE.Vector3( x2/fator, y2/fator, z2/fator ) );
+    const geometryLinha = new THREE.BufferGeometry().setFromPoints( pointsTrajetorias );
+
+    const line = new THREE.Line( geometryLinha, materialLinha );
+    scene.add( line )
 
     renderer.render(scene, camera);
     controls.update()
