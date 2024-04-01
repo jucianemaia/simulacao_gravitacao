@@ -1,17 +1,6 @@
-/* var sliderM1 = document.getElementById("rangeM1");
-var outputM1 = document.getElementById("m1");
-outputM1.innerHTML = sliderM1.value;
-
-sliderM1.oninput = function() {
-  outputM1.innerHTML = this.value;
-} */
-
-
-
-
 const options = {
     targetSelector: '#scene',
-    width: 1400, height: 700,
+    width: 1000, height: 450,
     backgroundColor: 0x4169E1,
 }
 
@@ -31,7 +20,7 @@ scene.backgroundColor = new THREE.Color(
 );
 
 const loader = new THREE.TextureLoader();
-loader.load("./images/universe.png", function (texture){
+loader.load("./images/universe-8k.jpg", function (texture){
     scene.background = texture;
 });
 
@@ -44,21 +33,15 @@ camera.position.z = 6;
 scene.add( new THREE.AxesHelper() );
 
 
-
 /* const scene = new THREE.Scene()
 scene.background = new THREE.Color( 0xe0e0e0 )
 scene.fog = new THREE.Fog( 0xe0e0e0, 20, 20 ) */
+
 
 /*------ Controls -------*/
 const controls = new THREE.OrbitControls(camera, renderer.domElement)
 controls.enableDamping = true
 controls.dampingFactor = 0.1
-
-
-
-
-
-
 
 
 /*-------- Resize ---------*/ 

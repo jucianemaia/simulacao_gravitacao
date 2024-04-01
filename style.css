@@ -1,0 +1,21 @@
+html, body {
+    /*background-color: #171717;*/
+    margin: 0; padding: 0;
+  }
+
+  #controles {
+    position: fixed;
+    right:0;
+    width: 500px;
+  }
+ 
+  #scene {
+    position: fixed;
+    left: 10px;
+  }
+
+  #rodape {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+  }
