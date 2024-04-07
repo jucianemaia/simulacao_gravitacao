@@ -1,5 +1,5 @@
 const options = {
-    targetSelector: '#scene',
+    targetSelector: '#sceneSolTerra',
     width: 1000, height: 450,
     backgroundColor: 0x4169E1,
 }

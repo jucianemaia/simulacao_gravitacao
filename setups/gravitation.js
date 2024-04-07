@@ -12,7 +12,7 @@ let x1 = 0, y1 = 0, z1 = 0, x2 = 150e9, y2 = 0, z2 = 0, x3 = -150e9, y3 = 0, z3 
 let k1_x1, k1_y1, k1_z1, k1_x2, k1_y2, k1_z2, k1_x3, k1_y3, k1_z3;
 
 
-function gravitationBodys() {
+function gravitacaoSolTerra() {
 
     m1 = Number(document.getElementById("m1").value);
 

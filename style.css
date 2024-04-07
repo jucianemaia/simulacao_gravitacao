@@ -1,17 +1,16 @@
 html, body {
-    /*background-color: #171717;*/
     margin: 0; padding: 0;
   }
 
-  #controles {
+  #controls_variables {
     position: fixed;
     right:0;
-    width: 500px;
+    width: 500px; 
   }
  
-  #scene {
-    position: fixed;
-    left: 10px;
+  #sceneSolTerra {
+    position: absolute;
+    left: 0px;
   }
 
   #rodape {
