@@ -1,20 +1,18 @@
 G = 6.6743e-11;
-//m1 = 1.98892e30;  //massa do Sol no SI
-m2 = 5.9742e24;   //massa da Terra no SI
-m3 = 4.86900e24;  //massa de Vênus no SI
+m1 = 1.98892e30;  //massa do Sol no SI
+m2 = 3.285e23;   //massa de Mercurio: 3,285×10^23 kg
+m3 = 0;
 t = 0;
 h = 10000;
 //h = 3600; //Deve funcionar
 //h = 60;  //Testar
 //h = 10000; //SimuFísica
-let v_x1 = 0, v_y1 = 0, v_z1 = 0, v_x2 = 0, v_y2 = 30e3, v_z2 = 0, v_x3 = 0, v_y3 = -30e3, v_z3 = 0;
-let x1 = 0, y1 = 0, z1 = 0, x2 = 150e9, y2 = 0, z2 = 0, x3 = -150e9, y3 = 0, z3 = 0;
+let v_x1 = 0, v_y1 = 0, v_z1 = 0, v_x2 = 0, v_y2 = 170e3, v_z2 = 0, v_x3 = 0, v_y3 = -30e3, v_z3 = 0;
+let x1 = 0, y1 = 0, z1 = 0, x2 = 57e9, y2 = 0, z2 = 0, x3 = -150e9, y3 = 0, z3 = 0;
 let k1_x1, k1_y1, k1_z1, k1_x2, k1_y2, k1_z2, k1_x3, k1_y3, k1_z3;
 
 
-function gravitacaoSolTerra() {
-
-    m1 = Number(document.getElementById("m1").value);
+function gravitacaoSolMercurio() {
 
     document.getElementById("tempo").innerHTML = (t/(3600*24)).toFixed(2) + " dias";
 

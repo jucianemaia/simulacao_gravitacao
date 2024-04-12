@@ -3,12 +3,23 @@ html, body {
   }
 
   #controls_variables {
-    position: fixed;
-    right:0;
+    position: absolute;
+    /*right:0;*/
+    left: 60%;
     width: 500px; 
   }
  
   #sceneSolTerra {
+    position: absolute;
+    left: 0px;
+  }
+
+  #sceneSistemaSolar {
+    position: absolute;
+    left: 0px;
+  }
+
+  #sceneSolMercurio {
     position: absolute;
     left: 0px;
   }
