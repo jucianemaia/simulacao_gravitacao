@@ -24,6 +24,11 @@ html, body {
     left: 0px;
   }
 
+  #sceneEstrelasBinarias {
+    position: absolute;
+    left: 0px;
+  }
+
   #rodape {
     position: absolute;
     bottom: 0;
