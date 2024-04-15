@@ -2,14 +2,35 @@ html, body {
     margin: 0; padding: 0;
   }
 
+  #controls_variables_sol {
+    position: absolute;
+    width: 240px;
+    top: 280px;
+    right: 490px;
+  }
+
+  #controls_variables_plan1 {
+    position: absolute;
+    width: 240px;
+    top: 280px;
+    right: 245px;
+  }
+
+  #controls_variables_plan2 {
+    position: absolute;
+    width: 240px;
+    top: 280px;
+    right: 0;
+  }
+
   #controls_variables {
     position: absolute;
-    /*right:0;*/
-    left: 60%;
-    width: 500px; 
+    width: 600px;
+    top: 280px;
+    right: 50px;
   }
  
-  #sceneSolTerra {
+  #scene {
     position: absolute;
     left: 0px;
   }
@@ -19,18 +40,23 @@ html, body {
     left: 0px;
   }
 
+  #sceneSolTerra {
+    position: absolute;
+    left: 0px;
+  }
+
   #sceneSolMercurio {
     position: absolute;
     left: 0px;
   }
 
-  #sceneEstrelasBinarias {
+  #sceneAlphaCentauri {
     position: absolute;
     left: 0px;
   }
 
   #rodape {
-    position: absolute;
+    position: fixed;
     bottom: 0;
     width: 100%;
   }
