@@ -39,8 +39,8 @@ body3.position.y = -1.496;  //cada px equivale a 1x10^11
 body3.position.z = 0;
 
 
-const pointsTrajetorias1 = [];
-const pointsTrajetorias2 = [];
+let pointsTrajetorias1 = [];
+let pointsTrajetorias2 = [];
 
 
 const fator = 50e9;
@@ -53,6 +53,9 @@ function pausar(){
 
 renderer.setAnimationLoop(() => {
     console: 'loop';
+
+    if(pausou)
+        parametros()
 
     if (!pausou)
     gravitacaoUniversal()

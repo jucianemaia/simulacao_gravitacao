@@ -8,18 +8,52 @@ h = 10000;
 //h = 60;  //Testar
 //h = 10000; //SimuFísica
 let v_x1 = 0, v_y1 = 0, v_z1 = 0, v_x2 = 0, v_y2 = 30e3, v_z2 = 0, v_x3 = 0, v_y3 = 38.9e3, v_z3 = 0;
-let x1 = 0, y1 = 0, z1 = 0, x2 = 150e9, y2 = 0, z2 = 0, x3 = 69.8e9, y3 = 0, z3 = 0;
+let x1 = 0, y1 = 0, z1 = 0, x2, y2 = 0, z2 = 0, x3 = 69.8e9, y3 = 0, z3 = 0;
 let k1_x1, k1_y1, k1_z1, k1_x2, k1_y2, k1_z2, k1_x3, k1_y3, k1_z3;
 
 
-function gravitacaoUniversal() {
+function reset() {
+    //pausar()
 
+    t = 0;
+    x1 = 0;
+    y1 = 0;
+    z1 = 0;
+    x2 = Number(document.getElementById("x2").value);
+    console.log(x2)
+    y2 = 0;
+    z2 = 0;
+    x3 = 69.8e9;
+    y3 = 0;
+    z3 = 0;
+    v_x1 = 0;
+    v_y1 = 0;
+    v_z1 = 0;
+    v_x2 = 0;
+    v_y2 = 30e3;
+    v_z2 = 0;
+    v_x3 = 0;
+    v_y3 = 38.9e3;
+    v_z3 = 0;
+    document.getElementById("tempo1").innerHTML = "0 dias";
+    document.getElementById("tempo2").innerHTML = "0 dias";
+}
+
+reset()
+
+
+function parametros()
+{
     //h = Number(document.getElementById("acelerar").value);
     //m1 = Number(document.getElementById("m1").value);
-    //x1 = Number(document.getElementById("x1").value);
+    x2 = Number(document.getElementById("x2").value);
     //y1 = Number(document.getElementById("y1").value);
     //z1 = Number(document.getElementById("z1").value);
+}
 
+
+
+function gravitacaoUniversal() {
 
     document.getElementById("tempo1").innerHTML = (t/(3600*24)).toFixed(2) + " dias";
     document.getElementById("tempo2").innerHTML = (t/(3600*24)).toFixed(2) + " dias";
