@@ -1,6 +1,6 @@
 const options = {
     targetSelector: '#scene',
-    width: 950, height: 550,
+    width: 850, height: 550,
     backgroundColor: 0x4169E1,
 }
 
@@ -53,4 +53,5 @@ function resize()
     camera.updateProjectionMatrix()
     renderer.setSize( window.innerWidth, window.innerHeight )
 }
+
 window.addEventListener('resize', resize)

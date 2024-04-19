@@ -16,6 +16,10 @@ function gravitacaoUniversal() {
 
     //h = Number(document.getElementById("acelerar").value);
     //m1 = Number(document.getElementById("m1").value);
+    //x1 = Number(document.getElementById("x1").value);
+    //y1 = Number(document.getElementById("y1").value);
+    //z1 = Number(document.getElementById("z1").value);
+
 
     document.getElementById("tempo1").innerHTML = (t/(3600*24)).toFixed(2) + " dias";
     document.getElementById("tempo2").innerHTML = (t/(3600*24)).toFixed(2) + " dias";
