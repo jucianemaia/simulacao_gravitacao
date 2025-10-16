@@ -46,38 +46,39 @@
         <div class="col-sm-9" id="scene">
           <button type="button" id="start" onclick="pausar()" class="btn btn-lg btn-primary">Start</button>
           <button type="button" id="reset" onclick="reset()" class="btn btn-secondary btn-lg">Reset</button>
+          <label for="customRange2" class="form-label">Período de Translação: </label><label id="tempo"></label>
         </div>
         <div class="col-md-auto" id="controls_variables_sol">
           <div class="card" style="width: 15rem;">
             <div class="card-body">
               <h5 class="card-title">Sol</h5>
-              <div class="input-group mb-3" id="m1" value="1.98892e30">
+              <div class="input-group mb-3">
                 <span class="input-group-text" id="inputGroup-sizing-default">Massa</span>
-                <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" placeholder="1.98892e30">
+                <input type="text" id="m1" value="1.98892e30" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" placeholder="1.98892e30">
               </div>
-              <div class="input-group mb-3" id="x1" value="0">
+              <div class="input-group mb-3">
                 <span class="input-group-text" id="inputGroup-sizing-default">x</span>
-                <input type="input" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" placeholder="0">
+                <input type="input" id="x1" value="0" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" placeholder="0">
               </div>
-              <div class="input-group mb-3" id="y1" value="0">
+              <div class="input-group mb-3">
                 <span class="input-group-text" id="inputGroup-sizing-default">y</span>
-                <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" placeholder="0">
+                <input type="text" id="y1" value="0" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" placeholder="0">
               </div>
-              <div class="input-group mb-3" id="z1" value="0">
+              <div class="input-group mb-3">
                 <span class="input-group-text" id="inputGroup-sizing-default">z</span>
-                <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" placeholder="0">
+                <input type="text" id="z1" value="0" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" placeholder="0">
               </div>
-              <div class="input-group mb-3" id="vx1" value="1.98892e30">
+              <div class="input-group mb-3">
                 <span class="input-group-text" id="inputGroup-sizing-default">v<sub>x</sub></span>
-                <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" placeholder="0">
+                <input type="text" id="vx1" value="0" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" placeholder="0">
               </div>
-              <div class="input-group mb-3" id="vy1" value="1.98892e30">
-                <span class="input-group-text" id="inputGroup-sizing-default">vy</span>
-                <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" placeholder="0">
+              <div class="input-group mb-3">
+                <span class="input-group-text" id="inputGroup-sizing-default">v<sub>y</sub></span>
+                <input type="text" id="vy1" value="0" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" placeholder="0">
               </div>
-              <div class="input-group mb-3" id="vz1" value="1.98892e30">
-                <span class="input-group-text" id="inputGroup-sizing-default">vz</span>
-                <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" placeholder="0">
+              <div class="input-group mb-3">
+                <span class="input-group-text" id="inputGroup-sizing-default">v<sub>z</sub></span>
+                <input type="text" id="vz1" value="0" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" placeholder="0">
               </div>
             </div>
           </div>
@@ -85,74 +86,70 @@
         <div class="col-md-auto" id="controls_variables_plan1">
           <div class="card" style="width: 15rem;">
             <div class="card-body">
-              <h5 class="card-title">Planeta 1</h5>
-              <div class="input-group mb-3" id="m2" value="5.9742e24">
+              <h5 class="card-title">Terra</h5>
+              <div class="input-group mb-3" value="5.9742e24">
                 <span class="input-group-text" id="inputGroup-sizing-default">Massa</span>
-                <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" placeholder="5.9742e24">
+                <input type="text" id="m2" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" placeholder="5.9742e24">
               </div>
               <div class="input-group mb-3">
                 <span class="input-group-text" id="inputGroup-sizing-default">x</span>
-                <input type="input" id="x2" value="150e9" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default">
+                <input type="input" id="x2" value="150e9" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" placeholder="150e9">
               </div>
-              <div class="input-group mb-3" id="y2" value="150e9">
+              <div class="input-group mb-3">
                 <span class="input-group-text" id="inputGroup-sizing-default">y</span>
-                <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" placeholder="150e9">
+                <input type="text" id="y2" value="0" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" placeholder="0">
               </div>
-              <div class="input-group mb-3" id="z2" value="150e9">
+              <div class="input-group mb-3">
                 <span class="input-group-text" id="inputGroup-sizing-default">z</span>
-                <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" placeholder="150e9">
+                <input type="text" id="z2" value="0" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" placeholder="0">
               </div>
-              <div class="input-group mb-3" id="vx2" value="30e3">
-                <span class="input-group-text" id="inputGroup-sizing-default">vx</span>
-                <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" placeholder="30e3">
+              <div class="input-group mb-3">
+                <span class="input-group-text" id="inputGroup-sizing-default">v<sub>x</sub></span>
+                <input type="text" id="vx2" value="0" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" placeholder="0">
               </div>
-              <div class="input-group mb-3" id="vy2" value="30e3">
-                <span class="input-group-text" id="inputGroup-sizing-default">vy</span>
-                <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" placeholder="30e3">
+              <div class="input-group mb-3">
+                <span class="input-group-text" id="inputGroup-sizing-default">v<sub>y</sub></span>
+                <input type="text" id="vy2" value="30e3" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" placeholder="30e3">
               </div>
-              <div class="input-group mb-3" id="vz2" value="30e3">
-                <span class="input-group-text" id="inputGroup-sizing-default">vz</span>
-                <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" placeholder="30e3">
+              <div class="input-group mb-3">
+                <span class="input-group-text" id="inputGroup-sizing-default">v<sub>z</sub></span>
+                <input type="text" id="vz2" value="0"class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" placeholder="0">
               </div>
-              <label for="customRange2" class="form-label">Período de Translação: </label><label id="tempo1"></label>
             </div>
           </div>
         </div>
         <div class="col-md-auto" id="controls_variables_plan2">
           <div class="card" style="width: 15rem;">
             <div class="card-body">
-              <h5 class="card-title">Planeta 2</h5>
-              <div class="input-group mb-3" id="m3" value="4.86900e24">
+              <h5 class="card-title">Mercúrio</h5>
+              <div class="input-group mb-3">
                 <span class="input-group-text" id="inputGroup-sizing-default">Massa</span>
-                <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" placeholder="4.86900e24">
+                <input type="text" id="m3" value="4.86900e24" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" placeholder="4.86900e24">
               </div>
-              <div class="input-group mb-3" id="x3" value="69.8e9">
+              <div class="input-group mb-3">
                 <span class="input-group-text" id="inputGroup-sizing-default">x</span>
-                <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" placeholder="69.8e9">
+                <input type="text" id="x3" value="69.8e9" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" placeholder="69.8e9">
               </div>
-              <div class="input-group mb-3" id="y3" value="69.8e9">
+              <div class="input-group mb-3">
                 <span class="input-group-text" id="inputGroup-sizing-default">y</span>
-                <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" placeholder="69.8e9">
+                <input type="text" id="y3" value="0" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" placeholder="0">
               </div>
-              <div class="input-group mb-3" id="z3" value="69.8e9">
+              <div class="input-group mb-3">
                 <span class="input-group-text" id="inputGroup-sizing-default">z</span>
-                <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" placeholder="69.8e9">
+                <input type="text" id="z3" value="0" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" placeholder="0">
               </div>
-              <div class="input-group mb-3" id="vx3" value="38.9e3">
-                <span class="input-group-text" id="inputGroup-sizing-default">vx</span>
-                <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" placeholder="38.9e3">
+              <div class="input-group mb-3">
+                <span class="input-group-text" id="inputGroup-sizing-default">v<sub>x</sub></span>
+                <input type="text" id="vx3" value="0" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" placeholder="0">
               </div>
-              <div class="input-group mb-3" id="vy3" value="38.9e3">
-                <span class="input-group-text" id="inputGroup-sizing-default">vy</span>
-                <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" placeholder="38.9e3">
+              <div class="input-group mb-3">
+                <span class="input-group-text" id="inputGroup-sizing-default">v<sub>y</sub></span>
+                <input type="text" id="vy3" value="38.9e3" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" placeholder="38.9e3">
               </div>
-              <!--<input type="input" id="m1" value="1.98892e30">
-              <label for="speed" style="color: white">Massa 1</label>-->
-              <div class="input-group mb-3" id="=vz3" value="38.9e3">
-                <span class="input-group-text" id="inputGroup-sizing-default">vz</span>
-                <input type="input" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" placeholder="38.9e3">
+              <div class="input-group mb-3">
+                <span class="input-group-text" id="inputGroup-sizing-default">v<sub>z</sub></span>
+                <input type="input" id="vz3" value="0" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" placeholder="0">
               </div>
-              <label for="customRange2" class="form-label">Período de Translação: </label><label id="tempo2"></label>
             </div>
           </div>
         </div>

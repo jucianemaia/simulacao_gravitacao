@@ -78,6 +78,7 @@ renderer.setAnimationLoop(() => {
     });
     const line1 = new THREE.Line( geometryLinha1, materialLinha1 );
     scene.add( line1 )
+    // ---------------------------------------------
     
     // ----------- trajetória body2 ---------------
     pointsTrajetorias2.push( new THREE.Vector3( x3/fator, y3/fator, z3/fator ) );
@@ -87,7 +88,7 @@ renderer.setAnimationLoop(() => {
     });
     const line2 = new THREE.Line( geometryLinha2, materialLinha2 );
     scene.add( line2 )
-
+    // ---------------------------------------------
 
     renderer.render(scene, camera);
     controls.update()
