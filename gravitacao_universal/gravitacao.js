@@ -20,8 +20,12 @@ function reset() {
     document.getElementById("tempo").innerHTML = "&nbsp;0 dias";
 
     // limpa arrays
-    pointsTrajetorias1.length = 0;
-    pointsTrajetorias2.length = 0;
+    try {
+        pointsTrajetorias1.length = 0;
+        pointsTrajetorias2.length = 0;
+    } catch (e) {
+        // ainda não foram inicializados → ignora
+    }
 
     // REMOVE TODAS AS LINHAS DA CENA
     scene.children = scene.children.filter(obj => {
