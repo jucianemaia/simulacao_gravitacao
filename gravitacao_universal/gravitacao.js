@@ -1,7 +1,7 @@
 G = 6.6743e-11;
-m1 = 1.98892e30;  //massa do Sol no SI
-m2 = 5.9742e24;   //massa da Terra no SI
-m3 = 4.86900e24;  //massa de Vênus no SI
+m1// = 1.98892e30;  //massa do Sol no SI
+m2// = 5.9742e24;   //massa da Terra no SI
+m3// = 4.86900e24;  //massa de Vênus no SI
 t = 0;
 h = 10000;
 //h = 3600; //Deve funcionar
@@ -71,21 +71,21 @@ function parametros() {
 const containerSol = document.getElementById('controls_variables_sol');
 containerSol.addEventListener('input', function (e) {
   if (e.target.matches('input')) {
-    parametros();
+    reset();
   }
 });
 
 const containerPlaneta1 = document.getElementById('controls_variables_plan1');
 containerPlaneta1.addEventListener('input', function (e) {
   if (e.target.matches('input')) {
-    parametros();
+    reset();
   }
 });
 
 const containerPlaneta2 = document.getElementById('controls_variables_plan2');
 containerPlaneta2.addEventListener('input', function (e) {
     if (e.target.matches('input')) {
-        parametros();
+        reset();
     }
 });
 
