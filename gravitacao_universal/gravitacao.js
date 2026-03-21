@@ -16,6 +16,7 @@ function reset() {
     //pausar()
 
     t = 0;
+    pausou = true;
     x1 = 0;
     y1 = 0;
     z1 = 0;
@@ -46,23 +47,32 @@ function parametros() {
     x1 = Number(document.getElementById('x1').value);
     y1 = Number(document.getElementById('y1').value);
     z1 = Number(document.getElementById('z1').value);
+    v_x1 = Number(document.getElementById('vx1').value);
+    v_y1 = Number(document.getElementById('vy1').value);
+    v_z1 = Number(document.getElementById('vz1').value);
 
     m2 = Number(document.getElementById('m2').value);
     x2 = Number(document.getElementById('x2').value);
     y2 = Number(document.getElementById('y2').value);
     z2 = Number(document.getElementById('z2').value);
+    v_x2 = Number(document.getElementById('vx2').value);
+    v_y2 = Number(document.getElementById('vy2').value);
+    v_z2 = Number(document.getElementById('vz2').value);
     
     m3 = Number(document.getElementById('m3').value);
     x3 = Number(document.getElementById('x3').value);
     y3 = Number(document.getElementById('y3').value);
     z3 = Number(document.getElementById('z3').value);
+    v_x3 = Number(document.getElementById('vx3').value);
+    v_y3 = Number(document.getElementById('vy3').value);
+    v_z3 = Number(document.getElementById('vz3').value);
 }
 
 
 function gravitacaoUniversal() {
 
     //h = Number(document.getElementById("acelerar").value);
-    document.getElementById("tempo").innerHTML = (t/(3600*24)).toFixed(2) + " dias";
+    document.getElementById("tempo").innerHTML = "&nbsp;" + (t/(3600*24)).toFixed(2) + " dias";
 
     //k1
     k1_x1 = v_x1;

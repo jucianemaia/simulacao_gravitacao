@@ -54,11 +54,11 @@ function pausar(){
 renderer.setAnimationLoop(() => {
     console: 'loop';
 
-    if(pausou)
-        parametros()
+    //if(pausou)
+        //parametros()
 
     if (!pausou)
-    gravitacaoUniversal()
+        gravitacaoUniversal()
 
     body1.position.x = x1/fator;
     body1.position.y = y1/fator;
