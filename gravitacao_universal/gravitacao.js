@@ -13,29 +13,25 @@ let k1_x1 = 0, k1_y1 = 0, k1_z1 = 0, k1_x2 = 0, k1_y2 = 0, k1_z2 = 0, k1_x3 = 0,
 
 
 function reset() {
-    //pausar()
-
     t = 0;
     pausou = true;
-    x1 = 0;
-    y1 = 0;
-    z1 = 0;
-    x2 = 150e9;
-    y2 = 0;
-    z2 = 0;
-    x3 = 69.8e9;
-    y3 = 0;
-    z3 = 0;
-    v_x1 = 0;
-    v_y1 = 0;
-    v_z1 = 0;
-    v_x2 = 0;
-    v_y2 = 30e3;
-    v_z2 = 0;
-    v_x3 = 0;
-    v_y3 = 38.9e3;
-    v_z3 = 0;
-    document.getElementById("tempo").innerHTML = " dias";
+    parametros();
+
+    document.getElementById("tempo").innerHTML = "&nbsp;0 dias";
+
+    // limpa arrays
+    pointsTrajetorias1.length = 0;
+    pointsTrajetorias2.length = 0;
+
+    // REMOVE TODAS AS LINHAS DA CENA
+    scene.children = scene.children.filter(obj => {
+        if (obj.type === "Line") {
+            obj.geometry.dispose();
+            obj.material.dispose();
+            return false;
+        }
+        return true;
+    });
 }
 
 reset()
@@ -67,6 +63,27 @@ function parametros() {
     v_y3 = Number(document.getElementById('vy3').value);
     v_z3 = Number(document.getElementById('vz3').value);
 }
+
+const containerSol = document.getElementById('controls_variables_sol');
+containerSol.addEventListener('input', function (e) {
+  if (e.target.matches('input')) {
+    parametros();
+  }
+});
+
+const containerPlaneta1 = document.getElementById('controls_variables_plan1');
+containerPlaneta1.addEventListener('input', function (e) {
+  if (e.target.matches('input')) {
+    parametros();
+  }
+});
+
+const containerPlaneta2 = document.getElementById('controls_variables_plan2');
+containerPlaneta2.addEventListener('input', function (e) {
+    if (e.target.matches('input')) {
+        parametros();
+    }
+});
 
 
 function gravitacaoUniversal() {
