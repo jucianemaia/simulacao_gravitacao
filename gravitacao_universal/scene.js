@@ -1,20 +1,24 @@
-const gridHelper = new THREE.GridHelper(10, 10, 0x0000ff, 0x808080);
+const gridHelper = new THREE.GridHelper(200, 200, 0x334155, 0x1e293b);
 gridHelper.rotation.x = Math.PI / 2;
 scene.add(gridHelper);
 
-const geometryBody1 = new THREE.SphereGeometry(0.3, 25, 12); //Sol
-const materialBody1 = new THREE.MeshBasicMaterial({
-    color: 0xffd700,
-    wireframe: true,
+const geometryBody1 = new THREE.SphereGeometry(0.38, 32, 32);
+const materialBody1 = new THREE.MeshStandardMaterial({
+    color: 0xffcc33,
+    emissive: 0xffaa00,
+    emissiveIntensity: 1.2,
+    roughness: 0.4,
+    metalness: 0.0
 });
 
-const geometryBody2 = new THREE.SphereGeometry(0.1, 25, 12);
-const materialBody2 = new THREE.MeshBasicMaterial({
-    color: 0xFFE4E1,
-    wireframe: true,
+const geometryBody2 = new THREE.SphereGeometry(0.15, 25, 12);
+const materialBody2 = new THREE.MeshStandardMaterial({
+    color: 0x87cefa,
+    roughness: 0.5,
+    metalness: 0.1
 });
 
-const geometryBody3 = new THREE.SphereGeometry(0.1, 25, 12);
+const geometryBody3 = new THREE.SphereGeometry(0.15, 25, 12);
 const materialBody3 = new THREE.MeshBasicMaterial({
     color: 0xFFE4E1,
     wireframe: true,
@@ -38,6 +42,44 @@ body3.position.x = -1.496;  //cada px equivale a 1x10^11
 body3.position.y = -1.496;  //cada px equivale a 1x10^11
 body3.position.z = 0;
 
+const glowGeometry = new THREE.SphereGeometry(0.5, 32, 32);
+const glowMaterial = new THREE.MeshBasicMaterial({
+    color: 0xffcc66,
+    transparent: true,
+    opacity: 0.18
+});
+
+const sunGlow = new THREE.Mesh(glowGeometry, glowMaterial);
+scene.add(sunGlow);
+
+const light = new THREE.PointLight(0xffffff, 2, 100);
+light.position.set(0, 0, 0);
+scene.add(light);
+
+const ambientLight = new THREE.AmbientLight(0x404040, 0.5);
+scene.add(ambientLight);
+
+const starsGeometry = new THREE.BufferGeometry();
+const starsMaterial = new THREE.PointsMaterial({ color: 0xffffff });
+
+const starsVertices = [];
+
+for (let i = 0; i < 10000; i++) {
+    starsVertices.push(
+        (Math.random() - 0.5) * 2000,
+        (Math.random() - 0.5) * 2000,
+        (Math.random() - 0.5) * 2000
+    );
+}
+
+starsGeometry.setAttribute(
+    'position',
+    new THREE.Float32BufferAttribute(starsVertices, 3)
+);
+
+const stars = new THREE.Points(starsGeometry, starsMaterial);
+scene.add(stars);
+
 
 let pointsTrajetorias1 = [];
 let pointsTrajetorias2 = [];
@@ -46,9 +88,14 @@ let pointsTrajetorias2 = [];
 const fator = 50e9;
 
 
-let pausou = true;
 function pausar(){
     pausou = !pausou;
+
+    if (pausou) {
+        console.log("Pausado");
+    } else {
+        console.log("Executando");
+    }
 }
 
 renderer.setAnimationLoop(() => {
@@ -91,6 +138,31 @@ renderer.setAnimationLoop(() => {
     // ---------------------------------------------
 
     renderer.render(scene, camera);
-    controls.update()
+    controls.update();
+    sunGlow.position.copy(body1.position)
+});
+
+let isDragging = false;
+
+const sceneContainer = document.getElementById("scene");
+
+
+// ----------- pausar e reiniciar a cena com o mouse ---------------
+sceneContainer.addEventListener("mousedown", () => {
+    isDragging = false;
+});
+
+sceneContainer.addEventListener("mousemove", () => {
+    isDragging = true;
+});
+
+sceneContainer.addEventListener("mouseup", () => {
+    if (!isDragging) {
+        pausar();
+    }
+});
+
+sceneContainer.addEventListener("dblclick", () => {
+    reset();
 });
 
